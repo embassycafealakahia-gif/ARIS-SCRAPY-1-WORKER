@@ -1,0 +1,272 @@
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>ARIS-UNIPORT</title>
+
+<!-- jquery ui CSS -->
+<link href="js/css/smoothness/jquery-ui-1.10.3.custom.min.css" rel="stylesheet">
+<!-- font awesome -->
+<link href="fontAwesome/css/font-awesome.min.css" rel="stylesheet">
+<!--  boostrap css -->
+<link href="css/bootstrap.min.css" rel="stylesheet">
+<link href="css/bootstrap-theme.min.css" rel="stylesheet">
+ <!-- end boostrap css -->
+ 
+ <link href="includes/style.css" rel="stylesheet" type="text/css">
+ 
+ <script type="text/javascript" language="javascript">
+function dat_admissionregistration(){
+    $.post('functions/dat_admissionregistration', {RegNo:frmAdmissionReg.RegNo.value}, function(data){
+	$('div.pageData').html(data).show();
+    });
+}
+
+function cmb_state_admission(){
+    $.post('functions/cmb_state_admission', {nationality:frmAdmissionRegPI.nationality.value}, function(data){
+        $('div.stateDiv').html(data).show();
+    });
+}
+
+function cmb_lga_admission(){
+    $.post('functions/cmb_lga_admission', {nationality:frmAdmissionRegPI.nationality.value, state:frmAdmissionRegPI.state.value}, function(data){
+        $('div.lgaDiv').html(data).show();
+    });
+}
+
+function reg_personalInfo(){
+    $.post('functions/reg_personalInfo', {admissionID:frmAdmissionRegX.admissionID.value, sex:frmAdmissionRegPI.sex.value, dob:frmAdmissionRegPI.dob.value, title:frmAdmissionRegPI.title.value, homeTown:frmAdmissionRegPI.homeTown.value, religion:frmAdmissionRegPI.religion.value, maritalStatus:frmAdmissionRegPI.mStatus.value, nationality:frmAdmissionRegPI.nationality.value, state:frmAdmissionRegPI.state.value, pofB:frmAdmissionRegPI.pofB.value, lga:frmAdmissionRegPI.lga.value}, function(data){
+        $('div.personalInfoDiv').html(data).show();
+    });
+}
+
+function reg_contactInfo(){
+    $.post('functions/reg_contactInfo', {admissionID:frmAdmissionRegX.admissionID.value, phone:frmAdmissionRegCI.phone.value, email:frmAdmissionRegCI.email.value, homeAddress:frmAdmissionRegCI.homeAddress.value}, function(data){
+        $('div.contactInfoDiv').html(data).show();
+    });
+}
+
+function reg_parentInfo(){
+    $.post('functions/reg_parentInfo', {admissionID:frmAdmissionRegX.admissionID.value, fatherName:frmAdmissionRegParentsInfo.fatherName.value, fatherPhone:frmAdmissionRegParentsInfo.fatherPhone.value, fatherOccupation:frmAdmissionRegParentsInfo.fatherOccupation.value, fatherAddress:frmAdmissionRegParentsInfo.fatherAddress.value, motherName:frmAdmissionRegParentsInfo.motherName.value, motherPhone:frmAdmissionRegParentsInfo.motherPhone.value, motherOccupation:frmAdmissionRegParentsInfo.motherOccupation.value, motherAddress:frmAdmissionRegParentsInfo.motherAddress.value}, function(data){
+        $('div.parentInfoDiv').html(data).show();
+    });
+}
+
+function reg_nkInfo(){
+    $.post('functions/reg_nkInfo', {admissionID:frmAdmissionRegX.admissionID.value, kinName:frmAdmissionRegNKInfo.KinName.value, kinPhone:frmAdmissionRegNKInfo.KinPhone.value, kinOccupation:frmAdmissionRegNKInfo.KinOccupation.value, kinAddress:frmAdmissionRegNKInfo.KinAddress.value}, function(data){
+        $('div.nkInfoDiv').html(data).show();
+    });
+}
+
+function txtDeferrement(){
+    $.post('functions/txtDeferrement', {Deferred:frmAdmissionRegDFInfo.Deferred.value}, function(data){
+        $('div.yrDeferredDiv').html(data).show();
+    });
+}
+
+function reg_deferredInfo(){
+    $.post('functions/reg_deferredInfo', {admissionID:frmAdmissionRegX.admissionID.value, Deferred:frmAdmissionRegDFInfo.Deferred.value, YearDeferred:frmAdmissionRegDFInfo.YearDeferred.value}, function(data){
+        $('div.dfInfoDiv').html(data).show();
+    });
+}
+function reg_pwd(){
+    $.post('functions/reg_pwd', {admissionID:frmAdmissionRegX.admissionID.value, pwd:frmAdmissionRegPwd.pwd.value}, function(data){
+        $('div.pwdDiv').html(data).show();
+    });
+}
+
+function priliminaryHostelUpdates(){
+    $.post('functions/priliminaryHostelUpdates', {dummy:0}, function(data){
+        $('div.dummy').html(data).show();
+    });
+}
+function studyyearmgt(){
+    $.post('functions/studyyearmgt', {dummy:0}, function(data){
+        $('div.dummy').html(data).show();
+    });
+}
+
+
+
+function uploadStudentPassport(formName){
+
+		var formElement = document.querySelector("form[name="+formName+"]");
+		//console.log(formElement);
+        var fd = new FormData(formElement);
+			//console.log(fd );
+		
+
+for (var p of fd) {
+    let name = p[0];
+    let value = p[1];
+
+    //console.log(name, value)
+}
+			
+		var formDataSerialized = $("form[name="+formName+"]").serialize();
+		console.log(formDataSerialized);
+		//return;
+      //  var files = $('#file')[0].files[0];
+      //  fd.append('file',files);
+
+        $.ajax({
+            url: './functions/dat_uploadStudentPassport',
+            type: 'post',
+            data: fd,
+            contentType: false,
+            processData: false,
+            success: function(response){
+				console.log(response);
+                if(response != 0){
+                  //  $("#img").attr("src",response); 
+                  //  $(".preview img").show(); // Display image element
+					returnedCode =JSON.parse(response);
+					if(typeof returnedCode!='undefined' ){
+						
+						 if(typeof returnedCode.message!='undefined' && returnedCode.message!=''){
+						  $('div.notificationDivXXU').html(returnedCode.message).show();
+						 }
+						 
+						 if(typeof returnedCode.imgUrl!='undefined' && returnedCode.imgUrl!=''){
+						  $('#studentImg img').attr("src", './'+returnedCode.imgUrl);
+						 }
+					}
+				  
+                }else{
+                    alert('file not uploaded');
+                }
+            },
+        });
+   
+
+  
+}
+</script>
+
+
+</head>
+
+<body onload="priliminaryHostelUpdates(); studyyearmgt();">
+
+	<div class="container" style="border:0px solid #000;">
+    	<div class="dummy"></div>
+    	<header class="row" style="border:0px solid #F00; margin-top:10px;">
+			
+            <div class="col-lg-6">
+            <img src="images/nlogo.png" class="img-responsive" height="50">
+            </div>
+            <div class="col-lg-6">
+            	<div class="row">
+<!--                    <img src="images/tradeMark.png" class="img-responsive pull-right">-->
+                    <img height="70" style="border: 0px solid #FFF;" class="pull-right">
+                </div>
+                
+            </div>
+            <div class="row">
+				<nav class="navbar navbar-default home" style="background: WHITE; color: DIMGRAY">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand hidden-lg hidden-md hidden-sm" style="font-size:12px; font-weight:bolder;" href="index">aris.uniport.edu.ng</a>
+    </div>
+    <div class="collapse navbar-collapse" id="navbar-collapse">
+        <ul class="nav nav-tabs home">
+            <li><a href="index.php"><span style="font-weight:bold; color: DIMGRAY">HOME</span></a>
+			</li>
+			<li><a href="admissionacceptance.php"><span style="font-weight:bold; color: TOMATO">ADMISSION</span></a>
+			</li>
+            <li class="dropdown"><a class="dropdown-toggle" data-toggle="dropdown" href="#"><span style="font-weight:bold; color: DIMGRAY">ACCOUNT</span>
+                    <span class="caret"></span></a>
+                <ul class="dropdown-menu">
+                    <li><a href="studentactivation.php"><span style="font-weight:bold; color: DIMGRAY">Student Activation</span></a></li>
+                    <li><a href="passwordRecovery.php"><span style="font-weight:bold; color: DIMGRAY">PIN Recovery</span></a></li>
+                </ul>
+            </li>
+            <li><a href="otherfeespayment.php"><span style="font-weight:bold; color: DIMGRAY">OTHER FEES</span></a>
+			</li>
+			<li><a href="feeSchedule.php"><span style="font-weight:bold; color: DIMGRAY">INFORMATION</span></a></li>
+        </ul>
+    </div>
+</nav>			</div>
+        </header>
+        		
+		<section class="row" style="margin:5px 0; border-bottom:0px solid #DDD;">
+			
+<div class="col-lg-12 nav nav-pills text-center" style="font-size:12px; background: DARKSLATEGRAY; color: DIMGRAY; padding: 10px 10px 10px 10px; text-decoration: none;">
+ <a href="admissionacceptance"><span style="font-weight:bold; color: DIMGRAY;">Acceptance</span></a> |
+ <a href="admissionregistration"><span style="font-weight:bold; color: CORNSILK;">Registration</span></a> |
+ <a href="admissiontest"><span style="font-weight:bold; color: DIMGRAY;">Eligibility Test</span></a> |
+ <a href="feePayment"><span style="font-weight:bold; color: DIMGRAY;">School Fee Payment</span></a> |
+ <a href="hostelAccomodationPayment"><span style="font-weight:bold; color: DIMGRAY;">Hostel Fee Payment</span></a> |
+ <a href="admissionreports"><span style="font-weight:bold; color: DIMGRAY;">Reports</span></a>|
+ <a href="onlinepayment"><span style="font-weight:bold; color: DIMGRAY;">Online Registration Payment</span></a>
+ 
+		</div></section>        
+         
+        
+        <!-- second slide2 -->
+            <section class="row" style="margin:10px 0; border-top:1px solid #DDD; border-bottom:1px solid #DDD;">
+            	<div class="col-lg-7 pageTitle">Admission Registration</div>
+                <div class="col-lg-5"><img src="images/adminIcon.png" class="img-responsive pull-right"></div> 
+            </section>
+            <!-- end of slide2 -->
+        
+        <section class="row" style="margin:5px 0;">
+          <div class="col-lg-12">
+            <form class="form-horizontal" role="form" action="admissionregistration" method="post" name="frmAdmissionReg">
+              <div class="form-group">
+                <label for="RegNo" class="control-label col-lg-3">Registration Number</label>
+                <div class="col-lg-4">
+                    <input type="text" name="RegNo" id="RegNo" class="form-control" autocomplete="off" placeholder="Enter Registration Number">
+                </div>
+              </div>
+                           
+              <div class="form-group">
+                <div class="col-lg-5">
+                    <button type="button" name="submit" class="btn btn-primary" onclick="priliminaryHostelUpdates(); dat_admissionregistration();">Submit</button> 
+                </div>
+              </div>
+              
+             </form>
+          </div>
+        </section>
+        
+        <section class="row" style="margin:5px 0; border-top:0px solid #DDD; border-bottom:1px solid #DDD;">
+        	<div class="col-lg-12">
+              <span class="loading" style="display: none;">
+                  Loading <img src="images/loading.gif">
+              </span>
+            </div>
+            <div class="col-lg-12 pageData">
+            	
+            </div>
+        </section>
+        
+        
+        <footer class="row">
+         	            Powered by Softech Global Associates
+        </footer>
+    
+    </div><!-- end of container -->
+
+<script src="js/jquery-1.9.1.js"></script>
+<script src="js/bootstrap.min.js"></script>
+<script src="js/jquery-ui-1.10.3.custom.min.js"></script>
+<script type="text/javascript" language="javascript">
+//code that implements loading
+$(document).ajaxStart(function(){
+    $('.loading').show();
+ }).ajaxStop(function(){
+    $('.loading').hide();
+ });
+ //end of code
+   //$('#pofB').datepicker({dateFormat: 'dd-mm-yy' });
+</script>
+
+</body></html>

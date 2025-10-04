@@ -1,0 +1,728 @@
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>ARIS-UNIPORT</title>
+
+<!-- jquery ui CSS -->
+<link href="js/css/smoothness/jquery-ui-1.10.3.custom.min.css" rel="stylesheet">
+<!-- font awesome -->
+<link href="fontAwesome/css/font-awesome.min.css" rel="stylesheet">
+<!--  boostrap css -->
+<link href="css/bootstrap.min.css" rel="stylesheet">
+<link href="css/bootstrap-theme.min.css" rel="stylesheet">
+ <!-- end boostrap css -->
+ 
+ <link href="includes/style.css" rel="stylesheet" type="text/css">
+ 
+ <script type="text/javascript" language="javascript">
+function dat_admissionregistration(){
+    $.post('functions/dat_admissionregistration', {RegNo:frmAdmissionReg.RegNo.value}, function(data){
+	$('div.pageData').html(data).show();
+    });
+}
+
+function cmb_state_admission(){
+    $.post('functions/cmb_state_admission', {nationality:frmAdmissionRegPI.nationality.value}, function(data){
+        $('div.stateDiv').html(data).show();
+    });
+}
+
+function cmb_lga_admission(){
+    $.post('functions/cmb_lga_admission', {nationality:frmAdmissionRegPI.nationality.value, state:frmAdmissionRegPI.state.value}, function(data){
+        $('div.lgaDiv').html(data).show();
+    });
+}
+
+function reg_personalInfo(){
+    $.post('functions/reg_personalInfo', {admissionID:frmAdmissionRegX.admissionID.value, sex:frmAdmissionRegPI.sex.value, dob:frmAdmissionRegPI.dob.value, title:frmAdmissionRegPI.title.value, homeTown:frmAdmissionRegPI.homeTown.value, religion:frmAdmissionRegPI.religion.value, maritalStatus:frmAdmissionRegPI.mStatus.value, nationality:frmAdmissionRegPI.nationality.value, state:frmAdmissionRegPI.state.value, pofB:frmAdmissionRegPI.pofB.value, lga:frmAdmissionRegPI.lga.value}, function(data){
+        $('div.personalInfoDiv').html(data).show();
+    });
+}
+
+function reg_contactInfo(){
+    $.post('functions/reg_contactInfo', {admissionID:frmAdmissionRegX.admissionID.value, phone:frmAdmissionRegCI.phone.value, email:frmAdmissionRegCI.email.value, homeAddress:frmAdmissionRegCI.homeAddress.value}, function(data){
+        $('div.contactInfoDiv').html(data).show();
+    });
+}
+
+function reg_parentInfo(){
+    $.post('functions/reg_parentInfo', {admissionID:frmAdmissionRegX.admissionID.value, fatherName:frmAdmissionRegParentsInfo.fatherName.value, fatherPhone:frmAdmissionRegParentsInfo.fatherPhone.value, fatherOccupation:frmAdmissionRegParentsInfo.fatherOccupation.value, fatherAddress:frmAdmissionRegParentsInfo.fatherAddress.value, motherName:frmAdmissionRegParentsInfo.motherName.value, motherPhone:frmAdmissionRegParentsInfo.motherPhone.value, motherOccupation:frmAdmissionRegParentsInfo.motherOccupation.value, motherAddress:frmAdmissionRegParentsInfo.motherAddress.value}, function(data){
+        $('div.parentInfoDiv').html(data).show();
+    });
+}
+
+function reg_nkInfo(){
+    $.post('functions/reg_nkInfo', {admissionID:frmAdmissionRegX.admissionID.value, kinName:frmAdmissionRegNKInfo.KinName.value, kinPhone:frmAdmissionRegNKInfo.KinPhone.value, kinOccupation:frmAdmissionRegNKInfo.KinOccupation.value, kinAddress:frmAdmissionRegNKInfo.KinAddress.value}, function(data){
+        $('div.nkInfoDiv').html(data).show();
+    });
+}
+
+function txtDeferrement(){
+    $.post('functions/txtDeferrement', {Deferred:frmAdmissionRegDFInfo.Deferred.value}, function(data){
+        $('div.yrDeferredDiv').html(data).show();
+    });
+}
+
+function reg_deferredInfo(){
+    $.post('functions/reg_deferredInfo', {admissionID:frmAdmissionRegX.admissionID.value, Deferred:frmAdmissionRegDFInfo.Deferred.value, YearDeferred:frmAdmissionRegDFInfo.YearDeferred.value}, function(data){
+        $('div.dfInfoDiv').html(data).show();
+    });
+}
+function reg_pwd(){
+    $.post('functions/reg_pwd', {admissionID:frmAdmissionRegX.admissionID.value, pwd:frmAdmissionRegPwd.pwd.value}, function(data){
+        $('div.pwdDiv').html(data).show();
+    });
+}
+
+function priliminaryHostelUpdates(){
+    $.post('functions/priliminaryHostelUpdates', {dummy:0}, function(data){
+        $('div.dummy').html(data).show();
+    });
+}
+function studyyearmgt(){
+    $.post('functions/studyyearmgt', {dummy:0}, function(data){
+        $('div.dummy').html(data).show();
+    });
+}
+
+
+
+function uploadStudentPassport(formName){
+
+		var formElement = document.querySelector("form[name="+formName+"]");
+		//console.log(formElement);
+        var fd = new FormData(formElement);
+			//console.log(fd );
+		
+
+for (var p of fd) {
+    let name = p[0];
+    let value = p[1];
+
+    //console.log(name, value)
+}
+			
+		var formDataSerialized = $("form[name="+formName+"]").serialize();
+		console.log(formDataSerialized);
+		//return;
+      //  var files = $('#file')[0].files[0];
+      //  fd.append('file',files);
+
+        $.ajax({
+            url: './functions/dat_uploadStudentPassport',
+            type: 'post',
+            data: fd,
+            contentType: false,
+            processData: false,
+            success: function(response){
+				console.log(response);
+                if(response != 0){
+                  //  $("#img").attr("src",response); 
+                  //  $(".preview img").show(); // Display image element
+					returnedCode =JSON.parse(response);
+					if(typeof returnedCode!='undefined' ){
+						
+						 if(typeof returnedCode.message!='undefined' && returnedCode.message!=''){
+						  $('div.notificationDivXXU').html(returnedCode.message).show();
+						 }
+						 
+						 if(typeof returnedCode.imgUrl!='undefined' && returnedCode.imgUrl!=''){
+						  $('#studentImg img').attr("src", './'+returnedCode.imgUrl);
+						 }
+					}
+				  
+                }else{
+                    alert('file not uploaded');
+                }
+            },
+        });
+   
+
+  
+}
+</script>
+
+
+</head>
+
+<body onload="priliminaryHostelUpdates(); studyyearmgt();">
+
+	<div class="container" style="border:0px solid #000;">
+    	<div class="dummy"></div>
+    	<header class="row" style="border:0px solid #F00; margin-top:10px;">
+			
+            <div class="col-lg-6">
+            <img src="images/nlogo.png" class="img-responsive" height="50">
+            </div>
+            <div class="col-lg-6">
+            	<div class="row">
+<!--                    <img src="images/tradeMark.png" class="img-responsive pull-right">-->
+                    <img height="70" style="border: 0px solid #FFF;" class="pull-right">
+                </div>
+                
+            </div>
+            <div class="row">
+				<nav class="navbar navbar-default home" style="background: WHITE; color: DIMGRAY">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand hidden-lg hidden-md hidden-sm" style="font-size:12px; font-weight:bolder;" href="index">aris.uniport.edu.ng</a>
+    </div>
+    <div class="collapse navbar-collapse" id="navbar-collapse">
+        <ul class="nav nav-tabs home">
+            <li><a href="index.php"><span style="font-weight:bold; color: DIMGRAY">HOME</span></a>
+			</li>
+			<li><a href="admissionacceptance.php"><span style="font-weight:bold; color: TOMATO">ADMISSION</span></a>
+			</li>
+            <li class="dropdown"><a class="dropdown-toggle" data-toggle="dropdown" href="#"><span style="font-weight:bold; color: DIMGRAY">ACCOUNT</span>
+                    <span class="caret"></span></a>
+                <ul class="dropdown-menu">
+                    <li><a href="studentactivation.php"><span style="font-weight:bold; color: DIMGRAY">Student Activation</span></a></li>
+                    <li><a href="passwordRecovery.php"><span style="font-weight:bold; color: DIMGRAY">PIN Recovery</span></a></li>
+                </ul>
+            </li>
+            <li><a href="otherfeespayment.php"><span style="font-weight:bold; color: DIMGRAY">OTHER FEES</span></a>
+			</li>
+			<li><a href="feeSchedule.php"><span style="font-weight:bold; color: DIMGRAY">INFORMATION</span></a></li>
+        </ul>
+    </div>
+</nav>			</div>
+        </header>
+        		
+		<section class="row" style="margin:5px 0; border-bottom:0px solid #DDD;">
+			
+<div class="col-lg-12 nav nav-pills text-center" style="font-size:12px; background: DARKSLATEGRAY; color: DIMGRAY; padding: 10px 10px 10px 10px; text-decoration: none;">
+ <a href="admissionacceptance"><span style="font-weight:bold; color: DIMGRAY;">Acceptance</span></a> |
+ <a href="admissionregistration"><span style="font-weight:bold; color: CORNSILK;">Registration</span></a> |
+ <a href="admissiontest"><span style="font-weight:bold; color: DIMGRAY;">Eligibility Test</span></a> |
+ <a href="feePayment"><span style="font-weight:bold; color: DIMGRAY;">School Fee Payment</span></a> |
+ <a href="hostelAccomodationPayment"><span style="font-weight:bold; color: DIMGRAY;">Hostel Fee Payment</span></a> |
+ <a href="admissionreports"><span style="font-weight:bold; color: DIMGRAY;">Reports</span></a>|
+ <a href="onlinepayment"><span style="font-weight:bold; color: DIMGRAY;">Online Registration Payment</span></a>
+ 
+		</div></section>        
+         
+        
+        <!-- second slide2 -->
+            <section class="row" style="margin:10px 0; border-top:1px solid #DDD; border-bottom:1px solid #DDD;">
+            	<div class="col-lg-7 pageTitle">Admission Registration</div>
+                <div class="col-lg-5"><img src="images/adminIcon.png" class="img-responsive pull-right"></div> 
+            </section>
+            <!-- end of slide2 -->
+        
+        <section class="row" style="margin:5px 0;">
+          <div class="col-lg-12">
+            <form class="form-horizontal" role="form" action="admissionregistration" method="post" name="frmAdmissionReg">
+              <div class="form-group">
+                <label for="RegNo" class="control-label col-lg-3">Registration Number</label>
+                <div class="col-lg-4">
+                    <input type="text" name="RegNo" id="RegNo" class="form-control" autocomplete="off" placeholder="Enter Registration Number">
+                </div>
+              </div>
+                           
+              <div class="form-group">
+                <div class="col-lg-5">
+                    <button type="button" name="submit" class="btn btn-primary" onclick="priliminaryHostelUpdates(); dat_admissionregistration();">Submit</button> 
+                </div>
+              </div>
+              
+             </form>
+          </div>
+        </section>
+        
+        <section class="row" style="margin:5px 0; border-top:0px solid #DDD; border-bottom:1px solid #DDD;">
+        	<div class="col-lg-12">
+              <span class="loading" style="display: none;">
+                  Loading <img src="images/loading.gif">
+              </span>
+            </div>
+            <div class="col-lg-12 pageData">            
+
+        <form class="form-horizontal" role="form" action="admissionregistration" method="post" name="frmAdmissionRegX">
+        <div class="row col-lg-12 sectionTitle">
+          Admission Info
+        </div>
+        <div class="form-group">
+          <label for="regNo" class="control-label col-lg-2">Registration No</label>
+          <div class="col-lg-4">
+              <input type="text" name="regNo" id="regNo" class="form-control" value="202331451847GA" readonly="">
+              <input type="hidden" name="admissionID" value="66600">
+          </div>
+          
+          <label for="admissionMode" class="control-label col-lg-2">Admission Mode</label>
+          <div class="col-lg-4">
+              <input type="text" name="admissionMode" id="admissionMode" autocomplete="nope" class="form-control" value="UTME" readonly="">
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="surname" class="control-label col-lg-2">Surname</label>
+          <div class="col-lg-4">
+              <input type="text" name="surname" id="surname" class="form-control" value="AHIAKWO" readonly="">
+          </div>
+          
+          <label for="score" class="control-label col-lg-2">Score</label>
+          <div class="col-lg-4">
+              <input type="text" name="score" id="score" class="form-control" value="150" readonly="">
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="otherName" class="control-label col-lg-2">Other Names</label>
+          <div class="col-lg-4">
+              <input type="text" name="otherName" id="otherName" class="form-control" value="REJOICE NGOZI" readonly="">
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="faculty" class="control-label col-lg-2">Faculty</label>
+          <div class="col-lg-4">
+              <input type="text" name="faculty" id="faculty" class="form-control" value="AGRICULTURE" readonly="">
+          </div>
+          
+          <label for="degreeType" class="control-label col-lg-2">Degree Type</label>
+          <div class="col-lg-4">
+              <input type="text" name="degreeType" id="degreeType" class="form-control" value="UNDER-GRADUATE" readonly="">
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="dept" class="control-label col-lg-2">Department</label>
+          <div class="col-lg-4">
+              <input type="text" name="dept" id="dept" class="form-control" value="FOOD, NUTRITION AND HOME SCIENCE" readonly="">
+          </div>
+          
+          <label for="programType" class="control-label col-lg-2">Program Type</label>
+          <div class="col-lg-4">
+              <input type="text" name="programType" id="programType" autocomplete="nope" class="form-control" value="FULL-TIME" readonly="">
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="degreeCos" class="control-label col-lg-2">Degree Course</label>
+          <div class="col-lg-4">
+              <input type="text" name="degreeCos" id="degreeCos" class="form-control" value="FOOD SCIENCE AND NUTRITION" readonly="">
+          </div>
+          
+          <label for="admYr" class="control-label col-lg-2">Admission Session</label>
+          <div class="col-lg-4">
+              <input type="text" name="admYr" id="admYr" class="form-control" value="2023/2024" readonly="">
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="admStatus" class="control-label col-lg-2">Admission Status</label>
+          <div class="col-lg-4">
+              <input type="text" name="admStatus" id="admStatus" class="form-control" value="ADMITTED" readonly="">
+          </div>
+          
+          <label for="acceptStatus" class="control-label col-lg-2">Acceptance Status</label>
+          <div class="col-lg-4">
+              <input type="text" name="acceptStatus" id="acceptStatus" class="form-control" value="ACCEPTED" readonly="">
+          </div>
+        </div>
+       </form>
+
+       <form class="form-horizontal" role="form" action="admissionregistration" method="post" name="frmAdmissionRegPI">
+        <div class="row col-lg-12 sectionTitle" style="border-bottom: 1px solid #ccc; color:#F00;">
+          Complete the following information
+        </div>
+        <div class="row col-lg-12 sectionTitle">
+          Personal Info
+        </div>
+        <div class="form-group">
+          <label for="sex" class="control-label col-lg-2">Sex</label>
+          <div class="col-lg-4">
+              <select name="sex" id="sex" class="form-control">
+                  <option value="FEMALE">FEMALE</option>
+                  <option value="MALE">MALE</option>
+                  <option value="FEMALE">FEMALE</option>
+              </select>
+          </div>
+          
+          <label for="dob" class="control-label col-lg-2">Date of Birth</label>
+          <div class="col-lg-4">
+              <input type="text" name="dob" id="dob" placeholder="YYYY-MM-DD" class="form-control hasDatepicker" value="1995-07-12">
+              <script type="text/javascript" language="javascript">
+                $('#dob').datepicker({dateFormat: 'yy-mm-dd' });
+              </script>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="title" class="control-label col-lg-2">Title</label>
+          <div class="col-lg-4">
+              <select name="title" id="title" class="form-control">
+                  <option value="MISS">MISS</option>
+                  <option value="ALHAJA">ALHAJA</option><option value="ALHAJI">ALHAJI</option><option value="ARC">ARC</option><option value="BISHOP">BISHOP</option><option value="CAPT">CAPT</option><option value="CHIEF">CHIEF</option><option value="DR">DR</option><option value="ENGR">ENGR</option><option value="MISS">MISS</option><option value="MR">MR</option><option value="MRS">MRS</option><option value="Ms">Ms</option><option value="PASTOR">PASTOR</option><option value="PHARM.">PHARM.</option><option value="PROF">PROF</option>              </select>
+          </div>
+          
+          <label for="homeTown" class="control-label col-lg-2">Home Town</label>
+          <div class="col-lg-4">
+              <input type="text" name="homeTown" id="homeTown" autocomplete="nope" class="form-control" value="OBIRIKOM">
+          </div>
+        </div>
+           
+        <div class="form-group">
+          <label for="religion" class="control-label col-lg-2">Religion</label>
+          <div class="col-lg-4">
+              <select name="religion" id="religion" class="form-control">
+                  <option value="CHRISTIANITY">CHRISTIANITY</option>
+                  <option value="ATHEISM">ATHEISM</option><option value="BHUDISM">BHUDISM</option><option value="CHRISTIANITY">CHRISTIANITY</option><option value="ISLAM">ISLAM</option>              </select>
+          </div>
+          
+          <label for="nationality" class="control-label col-lg-2">Nationality</label>
+          <div class="col-lg-4">
+              <select name="nationality" id="nationality" class="form-control" onchange="cmb_state_admission(); cmb_lga_admission();">;
+			  <option value="1"> NIGERIAN</option> 
+                  <option value="0">FOREIGNER</option>
+                  <option value="1">NIGERIAN</option>
+              </select>
+          </div>
+        </div>
+           
+        <div class="form-group">
+          <label for="mStatus" class="control-label col-lg-2">Marital Status</label>
+          <div class="col-lg-4">
+              <select name="mStatus" id="mStatus" class="form-control">
+                  <option value="SINGLE">SINGLE</option>
+                  <option value="DIVORCED">DIVORCED</option><option value="MARRIED">MARRIED</option><option value="SINGLE">SINGLE</option><option value="WIDOWED">WIDOWED</option>              </select>
+          </div>
+          
+          <label for="state" class="control-label col-lg-2">State</label>
+          <div class="col-lg-4 stateDiv">
+              
+							<select name="state" id="state" class="form-control" onchange="">
+					<option value="36">RIVERS</option>
+					<option value="34">ABIA</option><option value="10">ABUJA</option><option value="11">ADAMAWA</option><option value="13">AKWA IBOM</option><option value="12">ANAMBRA</option><option value="2">BAUCHI</option><option value="1">BAYELSA</option><option value="14">BENUE</option><option value="15">BORNO</option><option value="7">CROSS RIVER</option><option value="3">DELTA</option><option value="16">EBONYI</option><option value="17">EDO</option><option value="18">EKITI</option><option value="35">ENUGU</option><option value="19">GOMBE</option><option value="37">IMO</option><option value="23">JIGAWA</option><option value="8">KADUNA</option><option value="20">KANO</option><option value="24">KATSINA</option><option value="27">KEBBI</option><option value="6">KOGI</option><option value="25">KWARA</option><option value="5">LAGOS</option><option value="21">NASARAWA</option><option value="29">NIGER</option><option value="32">OGUN</option><option value="30">ONDO</option><option value="33">OSUN</option><option value="4">OYO</option><option value="28">PLATEAU</option><option value="36">RIVERS</option><option value="26">SOKOTO</option><option value="22">TARABA</option><option value="31">YOBE</option><option value="9">ZAMFARA</option>				</select>
+			          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="pofB" class="control-label col-lg-2">Place of Birth</label>
+          <div class="col-lg-4">
+              <input type="text" name="pofB" id="pofB" autocomplete="nope" class="form-control" value="PORT HARCOURT">
+          </div>
+          
+          <label for="lga" class="control-label col-lg-2">LGA</label>
+          <div class="col-lg-4 lgaDiv">		  
+							<select name="lga" id="lga" class="form-control" onchange="">
+					<option value="750">OGBA/NDONI/EGBEMA</option>
+					<option value="752">ABONEMA</option><option value="753">ABUA/ODUAL</option><option value="754">AHAODA</option><option value="755">AHAODA WEST</option><option value="756">AKUKU TORU</option><option value="757">ANDONI</option><option value="758">ASARI/TORU</option><option value="759">BONNY</option><option value="760">DEGEMA</option><option value="737">ELEME</option><option value="738">EMOHUA</option><option value="739">ETCHE</option><option value="740">GOKANA</option><option value="741">IKWERE</option><option value="748">KHANA</option><option value="749">OBIO AKPOR</option><option value="750">OGBA/NDONI/EGBEMA</option><option value="751">OGU/BOLO</option><option value="742">OKIRIKA</option><option value="763">OLGA</option><option value="743">OMUMA</option><option value="761">ONELGA</option><option value="744">OPOBO/NKORO</option><option value="745">OYIGBO</option><option value="746">PORT HARCOURT</option><option value="747">TAI</option><option value="762">WAKIRIKE</option>				</select>
+			          </div>
+        </div>
+           
+        <div class="form-group">
+          <div class="col-lg-5">
+              <button type="button" name="btnSave1" class="btn btn-success" onclick="reg_personalInfo();">Save</button>
+              
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <div class="col-lg-12 personalInfoDiv">
+              
+          </div>
+        </div>
+       </form>
+
+       <form class="form-horizontal" role="form" action="admissionregistration" method="post" name="frmAdmissionRegCI">
+        <div class="row col-lg-12 sectionTitle" style="border-top: 1px solid #ccc;">
+          Contact Info
+        </div>
+        <div class="form-group">
+          <label for="phone" class="control-label col-lg-2">Phone</label>
+          <div class="col-lg-4">
+              <input type="text" name="phone" autocomplete="nope" id="phone" class="form-control" value="08168718426">
+          </div>
+          
+          <label for="email" class="control-label col-lg-2">Email</label>
+          <div class="col-lg-4">
+              <input type="email" name="email" id="email" autocomplete="nope" class="form-control" value="rejoicengozi355@gmail.com">
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="homeAddress" class="control-label col-lg-2">Home Address</label>
+          <div class="col-lg-10">
+              <input type="text" name="homeAddress" autocomplete="nope" id="homeAddress" class="form-control" value="AKABUKA, PORT HARCOURT RIVERS STATE">
+          </div>
+        </div>
+           
+        
+        <div class="form-group">
+          <div class="col-lg-5">
+              <button type="button" name="btnSave2" class="btn btn-success" onclick="reg_contactInfo();">Save</button>
+              
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <div class="col-lg-12 contactInfoDiv">
+              
+          </div>
+        </div>
+       </form>
+
+       <form class="form-horizontal" role="form" action="admissionregistration" method="post" name="frmAdmissionRegParentsInfo">
+        <div class="row col-lg-12 sectionTitle" style="border-top: 1px solid #ccc;">
+          Parents' Info
+        </div>
+        <div class="form-group">
+          <label for="fatherName" class="control-label col-lg-2">Father's Name</label>
+          <div class="col-lg-4">
+              <input type="text" name="fatherName" autocomplete="nope" id="fatherName" class="form-control" value="MR MIKE AHIAKWO">
+          </div>
+          
+          <label for="motherName" class="control-label col-lg-2">Mother's Name</label>
+          <div class="col-lg-4">
+              <input type="text" name="motherName" autocomplete="nope" id="motherName" class="form-control" value="MRS ULOMA BENSON">
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="fatherPhone" class="control-label col-lg-2">Father's Phone</label>
+          <div class="col-lg-4">
+              <input type="text" name="fatherPhone" autocomplete="nope" id="fatherPhone" class="form-control" value="08168718426">
+          </div>
+          
+          <label for="motherPhone" class="control-label col-lg-2">Mother's Phone</label>
+          <div class="col-lg-4">
+              <input type="text" name="motherPhone" autocomplete="nope" id="motherPhone" class="form-control" value="08108424018">
+          </div>
+        </div>
+           
+        <div class="form-group">
+          <label for="fatherOccupation" class="control-label col-lg-2">Father's Occupation</label>
+          <div class="col-lg-4">
+              <input type="text" name="fatherOccupation" autocomplete="nope" id="fatherOccupation" class="form-control" value="ENGINEER">
+          </div>
+          
+          <label for="motherOccupation" class="control-label col-lg-2">Mother's Occupation</label>
+          <div class="col-lg-4">
+              <input type="text" name="motherOccupation" autocomplete="nope" id="motherOccupation" class="form-control" value="NURSE">
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="fatherAddress" class="control-label col-lg-2">Father's Address</label>
+          <div class="col-lg-4">
+              <input type="text" name="fatherAddress" autocomplete="nope" id="fatherAddress" class="form-control" value="AKABUKA, PORT HARCOURT RIVERS STATE">
+          </div>
+          
+          <label for="motherAddress" class="control-label col-lg-2">Mother's Address</label>
+          <div class="col-lg-4">
+              <input type="text" name="motherAddress" autocomplete="nope" id="motherAddress" class="form-control" value="N0 33 OMUOKIRI STREET ALUU">
+          </div>
+        </div>
+           
+        
+        <div class="form-group">
+          <div class="col-lg-5">
+              <button type="button" name="btnSave3" class="btn btn-success" onclick="reg_parentInfo();">Save</button>
+              
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <div class="col-lg-12 parentInfoDiv">
+              
+          </div>
+        </div>
+       </form>
+
+       <form class="form-horizontal" role="form" action="admissionregistration" method="post" name="frmAdmissionRegNKInfo">
+        <div class="row col-lg-12 sectionTitle" style="border-top: 1px solid #ccc;">
+          Next-of-Kin Info
+        </div>
+        <div class="form-group">
+          <label for="KinName" class="control-label col-lg-2">Next-of-Kin Name</label>
+          <div class="col-lg-4">
+              <input type="text" name="KinName" id="KinName" autocomplete="nope" class="form-control" value="MRS ULOMA BENSON">
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="KinPhone" class="control-label col-lg-2">Next-of-Kin Phone</label>
+          <div class="col-lg-4">
+              <input type="text" name="KinPhone" id="KinPhone" autocomplete="nope" class="form-control" value="08108424018">
+          </div>
+        </div>
+           
+        <div class="form-group">
+          <label for="KinOccupation" class="control-label col-lg-2">Next-of-Kin Occupation</label>
+          <div class="col-lg-4">
+              <input type="text" name="KinOccupation" autocomplete="nope" id="KinOccupation" class="form-control" value="NURSE">
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="KinAddress" class="control-label col-lg-2">Next-of-Kin Address</label>
+          <div class="col-lg-4">
+              <input type="text" name="KinAddress" autocomplete="nope" id="KinAddress" class="form-control" value="N0 33 OMUOKIRI STREET ALUU">
+          </div>
+        </div>
+           
+        
+        <div class="form-group">
+          <div class="col-lg-5">
+              <button type="button" name="btnSave4" class="btn btn-success" onclick="reg_nkInfo();">Save</button>
+              
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <div class="col-lg-12 nkInfoDiv">
+              
+          </div>
+        </div>
+       </form>
+	   
+	   			
+			
+			<section class="row" style="margin:5px 0; ">
+			 <div class="row col-lg-12 sectionTitle" style="border-top: 1px solid #ccc;">
+         Prospective Student's Passport
+        </div>
+        	<div class="col-lg-12" style="margin:0; padding:0;">
+            
+            <form class="form-horizontal" role="form" action="../functions/dat_uploadStudentPassport" method="post" name="frmStudentProfileX" enctype="multipart/form-data" target="_new">
+            	<div class="row">
+                	<div class="col-lg-4">
+                    	<div class="form-group">
+                        <div class="col-lg-12" id="studentImg">
+							<img src="https://utmedetails.uniport.edu.ng/2023_utme_de_image/202331451847GA%20_Face.jpg?aee14d730872309989737f44efaea41581c473b268e0dd4003ddb" class="img-responsive pull-left" alt="No Photo" width="120">
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-lg-8">
+                    	
+						<input type="hidden" value="66600" name="AdmissionID">
+                            <input type="hidden" value="" name="RegNo">
+                            <input type="hidden" value="Prospective Student" name="UploadType">
+                      
+                      
+                    </div>
+                </div>
+				
+				 <div class="form-group">
+					<div class="col-lg-12 notificationDivXXU">
+
+					</div>
+				  </div>
+				  
+				                  
+                <div class="form-group">
+                  <div class="col-lg-10 text-left">
+                                        <!--<button type="submit" name="refresh" class="btn btn-success">
+                    	<span class="glyphicon glyphicon-refresh"></span> Refresh
+                    </button> -->
+                  </div> 
+				  <div class="col-lg-2">
+                      &nbsp;
+                  </div>
+                </div>
+                
+				
+
+               
+
+
+            </form>
+            </div>
+        </section>
+	   
+	   	   
+
+       <form class="form-horizontal" role="form" action="admissionregistration" method="post" name="frmAdmissionRegPwd">
+        <div class="row col-lg-12 sectionTitle" style="border-top: 1px solid #ccc;">
+          Password Info
+        </div>
+        <div class="form-group">
+          <label for="pwd" class="control-label col-lg-2">Password</label>
+          <div class="col-lg-4">
+              <input type="password" name="pwd" id="pwd" class="form-control" placeholder="Create a Password">
+          </div>
+        </div>
+           
+        <div class="form-group">
+          <div class="col-lg-5">
+              <button type="button" name="btnSave5" class="btn btn-success" onclick="reg_pwd();">Save</button> 
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <div class="col-lg-12 pwdDiv">
+              
+          </div>
+        </div>
+       </form>
+
+<!--       <form class="form-horizontal" role="form" action="admissionregistration" method="post" name="frmAdmissionRegDFInfo">
+        <div class="row col-lg-12 sectionTitle" style='border-top: 1px solid #ccc;'>
+          Deferment Info
+        </div>
+        <div class="form-group">
+          <label for="Deferred" class="control-label col-lg-2">Deferred</label>
+          <div class="col-lg-4">
+              <select name="Deferred" id="Deferred" class="form-control" onchange="txtDeferrement();">;
+                  <option value="">NO</option>
+                  <option value="0">NO</option>
+                  <option value="1">YES</option>
+              </select>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="YearDeferred" class="control-label col-lg-2">Year Deferred</label>
+          <div class="col-lg-4 yrDeferredDiv">
+                            <input type="text" name="YearDeferred" id="YearDeferred" class="form-control" value="" readonly />
+                        </div>
+        </div>
+        
+        <div class="form-group">
+          <div class="col-lg-5">
+              <button type="button" name="btnSave5" class="btn btn-success" onClick="reg_deferredInfo();">Save</button>
+              
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <div class="col-lg-12 dfInfoDiv">
+              
+          </div>
+        </div>
+       </form>-->
+
+        </div>
+        </section>
+        
+        
+        <footer class="row">
+         	            Powered by Softech Global Associates
+        </footer>
+    
+    </div><!-- end of container -->
+
+<script src="js/jquery-1.9.1.js"></script>
+<script src="js/bootstrap.min.js"></script>
+<script src="js/jquery-ui-1.10.3.custom.min.js"></script>
+<script type="text/javascript" language="javascript">
+//code that implements loading
+$(document).ajaxStart(function(){
+    $('.loading').show();
+ }).ajaxStop(function(){
+    $('.loading').hide();
+ });
+ //end of code
+   //$('#pofB').datepicker({dateFormat: 'dd-mm-yy' });
+</script>
+
+<div id="ui-datepicker-div" class="ui-datepicker ui-widget ui-widget-content ui-helper-clearfix ui-corner-all"></div></body></html>
